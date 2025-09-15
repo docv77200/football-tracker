@@ -1,0 +1,11 @@
+[
+  {
+    "id": "6",
+    "player": "R. Davis",
+    "gain": 25,
+    "playType": "PASS",
+    "isHomeTeam": false,
+    "fieldPos": 25,
+    "result": "NEXTPLAY"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "1",
+    "player": "J. Smith",
+    "gain": 12,
+    "playType": "RUN",
+    "isHomeTeam": true,
+    "fieldPos": 20,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "2",
+    "player": "T. Johnson",
+    "gain": -4,
+    "playType": "PASS",
+    "isHomeTeam": true,
+    "fieldPos": 32,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "3",
+    "player": "M. Wilson",
+    "gain": 8,
+    "playType": "RUN",
+    "isHomeTeam": true,
+    "fieldPos": 28,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "4",
+    "player": "K. Adams",
+    "gain": 15,
+    "playType": "PASS",
+    "isHomeTeam": true,
+    "fieldPos": 36,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "5",
+    "player": "D. Brown",
+    "gain": -2,
+    "playType": "RUN",
+    "isHomeTeam": true,
+    "fieldPos": 51,
+    "result": "TURNOVER"
+  },
+  {
+    "id": "6",
+    "player": "R. Davis",
+    "gain": 25,
+    "playType": "PASS",
+    "isHomeTeam": false,
+    "fieldPos": 25,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "7",
+    "player": "L. Garcia",
+    "gain": 3,
+    "playType": "RUN",
+    "isHomeTeam": false,
+    "fieldPos": 50,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "8",
+    "player": "C. Martinez",
+    "gain": 22,
+    "playType": "PASS",
+    "isHomeTeam": false,
+    "fieldPos": 53,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "9",
+    "player": "S. Taylor",
+    "gain": 0,
+    "playType": "PUNT",
+    "isHomeTeam": false,
+    "fieldPos": 75,
+    "result": "NEXTPLAY"
+  },
+  {
+    "id": "10",
+    "player": "A. Anderson",
+    "gain": 7,
+    "playType": "RUN",
+    "isHomeTeam": true,
+    "fieldPos": 20,
+    "result": "NEXTPLAY"
+  }
+]
