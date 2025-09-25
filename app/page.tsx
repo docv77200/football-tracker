@@ -33,10 +33,8 @@ export default function Background() {
 
         {/* Endzone Labels */}
         <div className="absolute left-0 top-0 h-full w-[5%] bg-blue-900 flex items-center justify-center z-10">
-          <div className="text-white text-lg font-bold transform -rotate-90">SEATTLE</div>
         </div>
         <div className="absolute right-0 top-0 h-full w-[5%] bg-blue-900 flex items-center justify-center z-10">
-          <div className="text-white text-lg font-bold transform rotate-90">NEW ENGLAND</div>
         </div>
 
         {/* 🏈 Football Tracker Layer */}

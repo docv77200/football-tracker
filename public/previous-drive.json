@@ -1,11 +1,11 @@
 [
   {
-    "id": "play-12",
+    "id": "drive-1-play-0",
+    "player": "Nick Schrage",
+    "gain": 15,
     "playType": "RUN",
-    "player": "T. Pollard",
-    "fieldPos": 43,
-    "gain": 7,
-    "result": "NEXTPLAY",
-    "isHomeTeam": true
+    "team": "NAVY",
+    "fieldPos": 35,
+    "result": "NEXTPLAY"
   }
 ]
