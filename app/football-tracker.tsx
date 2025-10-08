@@ -1,5 +1,22 @@
 import { useState, useEffect } from "react";
 import { Play } from "../types/espn";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  TooltipProvider
+} from "@/components/ui/tooltip";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+
 
 export default function FootballTracker() {
   
@@ -305,20 +322,122 @@ function getDisplayPosition(play: Play) {
                       {play.isPrevious ? `P${play.displayIndex + 1}` : play.displayIndex + 1}
                     </div>
                     
-                    {/* Play Rectangle - Using CSS custom properties for responsive positioning */}
-                    <div
-                      className={`absolute top-1 h-6 sm:h-7 lg:h-8 ${color} text-white flex items-center justify-center rounded-lg shadow-lg`}
-                      style={{ 
-                        width: playWidth, 
-                        left: play.gain >= 0 ? startPosition : endPosition
-                      }}
-                    >
-                      <span className="font-medium text-xs sm:text-sm px-1 sm:px-2 truncate">
-                        {play.playType.toLowerCase()} - {play.player} ({play.gain > 0 ? '+' : ''}{play.gain}) [{play.team}]
-                        {showResult && ` | ${play.result}`}
-                        {isTouchdown && " 🏈"}
-                      </span>
+                    <Tooltip>
+  <TooltipTrigger asChild>
+    <div
+      className={`absolute top-1 h-6 sm:h-7 lg:h-8 ${color} text-white flex items-center justify-center rounded-lg shadow-lg cursor-pointer hover:opacity-90`}
+      style={{ 
+        width: playWidth, 
+        left: play.gain >= 0 ? startPosition : endPosition
+      }}
+    >
+      <span className="font-medium text-xs sm:text-sm px-1 sm:px-2 truncate">
+        {play.playType.toLowerCase()}
+      </span>
+    </div>
+  </TooltipTrigger>
+  <TooltipContent className="bg-gray-800 text-white border-gray-700">
+    <div className="space-y-2 text-xs">
+      <p><strong>Player:</strong> {play.player}</p>
+      <p><strong>Type:</strong> {play.playType}</p>
+      <p><strong>Gain:</strong> {play.gain > 0 ? '+' : ''}{play.gain} yards</p>
+      <p><strong>Team:</strong> {play.team}</p>
+      {showResult && <p><strong>Result:</strong> {play.result}</p>}
+      {isTouchdown && <p className="text-yellow-400">TOUCHDOWN!</p>}
+      
+      {/* Dialog Integration */}
+      <Dialog>
+        <DialogTrigger asChild>
+          <button className="mt-2 w-full px-2 py-1.5 bg-blue-600 hover:bg-blue-700 rounded text-white text-xs font-medium transition-colors">
+            View Play Breakdown →
+          </button>
+        </DialogTrigger>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold">
+              Play Analysis: {play.playType} by {play.player}
+            </DialogTitle>
+            <DialogDescription className="text-gray-600">
+              {play.team} • {play.gain > 0 ? '+' : ''}{play.gain} yards • Field Position: {play.fieldPos}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+            {/* Left side: Animation placeholder */}
+            <div className="border-2 border-gray-300 rounded-lg p-6 bg-gray-50 flex items-center justify-center min-h-[400px]">
+              <div className="text-center text-gray-500">
+                <div className="text-6xl mb-4">🏈</div>
+                <p className="text-lg font-semibold">Animation Component</p>
+                <p className="text-sm mt-2">Will be integrated here</p>
+                <div className="mt-4 text-xs bg-white p-3 rounded">
+                  <p><strong>Play Type:</strong> {play.playType}</p>
+                  <p><strong>Player:</strong> {play.player}</p>
+                  <p><strong>Gain:</strong> {play.gain} yards</p>
+                </div>
+              </div>
+            </div>
+            
+            {/* Right side: AI Description placeholder */}
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+                  <span>📊</span> Play Breakdown
+                </h3>
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    <em>AI-generated analysis will appear here...</em>
+                  </p>
+                  <p className="text-xs text-gray-500 mt-3">
+                    This section will be populated by your AI model API
+                  </p>
+                </div>
+              </div>
+              
+              <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <h4 className="font-semibold text-sm mb-3">Play Details</h4>
+                <div className="space-y-2 text-xs text-gray-600">
+                  <div className="flex justify-between">
+                    <span className="font-medium">Play Type:</span>
+                    <span>{play.playType}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium">Ball Carrier:</span>
+                    <span>{play.player}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium">Yards Gained:</span>
+                    <span className={play.gain > 0 ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}>
+                      {play.gain > 0 ? '+' : ''}{play.gain}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium">Team:</span>
+                    <span>{play.team}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium">Field Position:</span>
+                    <span>{play.fieldPos} yard line</span>
+                  </div>
+                  {showResult && (
+                    <div className="flex justify-between pt-2 border-t">
+                      <span className="font-medium">Result:</span>
+                      <span className="font-semibold text-blue-600">{play.result}</span>
                     </div>
+                  )}
+                  {isTouchdown && (
+                    <div className="mt-2 p-2 bg-yellow-50 border border-yellow-300 rounded text-center">
+                      <span className="text-yellow-600 font-bold">🏈 TOUCHDOWN!</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  </TooltipContent>
+</Tooltip>
                     
                     {/* Yard indicator - Tailwind responsive */}
                     <div 
